@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search in an Array</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+        }
+
+        .container {
+            background-color: white;
+            width: 350px;
+            margin: 100px auto;
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid blue;
+        }
+
+        input {
+            padding: 10px;
+            width: 180px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .highlight {
+            background-color: yellow;
+            padding: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Search in an Array</h2>
+
+        <input type="text" id="search" placeholder="Enter a value">
+
+        <button onclick="searchArray()">Search</button>
+
+        <div id="array"></div>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        let fruits = ["Apple", "Banana", "Mango", "Orange", "Grapes", "Audi"];
+
+        function displayArray(foundValue) {
+            let output = "";
+
+            fruits.forEach(function(item) {
+                if (item.toLowerCase() === foundValue.toLowerCase()) {
+                    output += "<span class='highlight'>" + item + "</span> ";
+                } else {
+                    output += item + " ";
+                }
+            });
+
+            document.getElementById("array").innerHTML = output;
+        }
+
+        function searchArray() {
+            let value = document.getElementById("search").value.trim();
+
+            let found = fruits.find(function(item) {
+                return item.toLowerCase() === value.toLowerCase();
+            });
+
+            if (value === "") {
+                document.getElementById("result").innerHTML = "Please enter a value";
+                document.getElementById("array").innerHTML = "";
+            }
+            else if (found) {
+                document.getElementById("result").innerHTML = "Found: " + found;
+                displayArray(found);
+            }
+            else {
+                document.getElementById("result").innerHTML = "Not Found";
+                document.getElementById("array").innerHTML = fruits.join(", ");
+            }
+        }
+    </script>
+
+</body>
+</html>

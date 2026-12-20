@@ -1,0 +1,119 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Even and Odd Number Filter</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+        }
+
+        .container {
+            background-color: white;
+            width: 400px;
+            margin: 80px auto;
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid blue;
+        }
+
+        input {
+            padding: 10px;
+            width: 150px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            color: white;
+            background-color: blue;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        .even {
+            background-color: lightgreen;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        .odd {
+            background-color: lightyellow;
+            padding: 10px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Even and Odd Number Filter</h2>
+
+        <input type="number" id="number" placeholder="Enter a number">
+
+        <button onclick="addNumber()">Add Number</button>
+
+        <br><br>
+
+        <button onclick="showEven()">Show Even</button>
+        <button onclick="showOdd()">Show Odd</button>
+        <button onclick="clearAll()">Clear</button>
+
+        <div class="even">
+            <h3>Even Numbers</h3>
+            <p id="evenResult"></p>
+        </div>
+
+        <div class="odd">
+            <h3>Odd Numbers</h3>
+            <p id="oddResult"></p>
+        </div>
+    </div>
+
+    <script>
+        let numbers = [];
+
+        function addNumber() {
+            let value = document.getElementById("number").value;
+
+            if (value !== "") {
+                numbers.push(Number(value));
+                document.getElementById("number").value = "";
+                alert("Number Added");
+            }
+        }
+
+        function showEven() {
+            let even = numbers.filter(function(num) {
+                return num % 2 === 0;
+            });
+
+            document.getElementById("evenResult").innerHTML = even.join(", ");
+        }
+
+        function showOdd() {
+            let odd = numbers.filter(function(num) {
+                return num % 2 !== 0;
+            });
+
+            document.getElementById("oddResult").innerHTML = odd.join(", ");
+        }
+
+        function clearAll() {
+            numbers = [];
+            document.getElementById("evenResult").innerHTML = "";
+            document.getElementById("oddResult").innerHTML = "";
+            document.getElementById("number").value = "";
+        }
+    </script>
+
+</body>
+</html>
